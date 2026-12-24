@@ -1,0 +1,24 @@
+[package]
+name = "dtf-ebyte"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Tathar/dtf_ebyte"
+description = "Async no_std Modbus driver for Ebyte ME31 industrial I/O modules (TCP/RTU/RTU-over-TCP)"
+readme = "README.md"
+keywords = ["modbus", "ebyte", "me31", "embedded", "no_std"]
+categories = ["embedded", "no-std", "asynchronous"]
+# Keep the published crate lean: no datasheets, dev notes or build artifacts.
+exclude = ["/technical", "/impl", "/*.rlib", "/*.rmeta", "AGENTS.md"]
+
+[features]
+default = []
+defmt = ["dep:defmt"]
+
+[dependencies]
+modbus-kit = { version = "0.3.1", default-features = false }
+defmt = { version = "1.1.1", optional = true }
+embedded-io-async = { version = "0.7.0", optional = true }
+embedded-hal = { version = "1.0", optional = true }
+
+[dev-dependencies]
